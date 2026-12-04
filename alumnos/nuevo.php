@@ -14,7 +14,7 @@ include("../includes/sesion.php");
     <?php include("../includes/sidebar.php"); ?>
 
     <main class="app-main">      
-        <form action="insertar.php" method="POST">
+        <form action="insertar.php" method="POST" enctype="multipart/form-data">
 
     <div class="mb-3">
         <label>Nombre</label>
@@ -24,6 +24,16 @@ include("../includes/sesion.php");
     <div class="mb-3">
         <label>Apellidos</label>
         <input type="text" name="apellidos" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Fotografía</label>
+        <input type="file" name="foto" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Curriculum Vitae</label>
+        <input type="file" name="cv" class="form-control">
     </div>
 
 

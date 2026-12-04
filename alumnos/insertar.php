@@ -5,6 +5,16 @@ $nombre =$_POST["nombre"];
 $apellidos =$_POST["apellidos"];
 $foto="";
 $cv="";
+//Foto
+if($_FILES["foto"]["name"] != ""){
+    $foto= time() . "_" . $_FILES["foto"]["name"];
+    move_uploaded_file($_FILES["foto"]["tmp_name"], "../uploads/fotos/" . $foto);
+}
+//cv
+if($_FILES["cv"]["name"] != ""){
+    $cv= time() . "_" . $_FILES["cv"]["name"];
+    move_uploaded_file($_FILES["cv"]["tmp_name"], "../uploads/cv/" . $cv);
+}
 $ide_usuario=1;
 $fecha=date("Y-m-d H:i:s");
 

@@ -23,7 +23,7 @@ $fila= mysqli_fetch_assoc($resultado);// fila contendra todos los datos del usua
     <?php include("../includes/sidebar.php"); ?>
 
     <main class="app-main">      
-        <form action="actualizar.php" method="POST">
+        <form action="actualizar.php" method="POST" enctype="multipart/form-data">
     
     <input type="hidden" name="id" value="<?php echo $fila["id"]; ?>">
     
@@ -36,6 +36,22 @@ $fila= mysqli_fetch_assoc($resultado);// fila contendra todos los datos del usua
     <div class="mb-3">
         <label>Apellidos</label>
         <input type="text" name="apellidos" class="form-control" value="<?php echo $fila["apellidos"]; ?>">
+    </div>
+
+    <div class="mb-3">
+        <label>Nueva fotografía</label>
+        <input type="file" name="foto" class="form-control" accept="image/*">
+        <?php if($fila["foto"]!=""){ ?>
+        <br>
+        <img src="../uploads/fotos/<?php echo $fila["foto"];?>" 
+        width="120" class="img-thumbnail">
+        <?php } ?>
+        
+    </div>
+
+    <div class="mb-3">
+        <label>Nuevo CV</label>
+        <input type="file" name="cv" class="form-control" accept=".pdf">
     </div>
 
     <button class="btn btn-success">

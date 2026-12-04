@@ -60,8 +60,15 @@ $resultado= $conexion->query($sql);
                                 <td><?php echo $fila["id"]; ?></td>
                                 <td><?php echo $fila["nombre"]; ?></td>
                                 <td><?php echo $fila["apellidos"]; ?></td>
-                                <td><?php if($fila["foto"]!=""){echo "Sí";}else{echo "No";} ?></td>
-                                <td><?php if($fila["cv"]!=""){echo "Sí";}else{echo "No";} ?></td>
+                                <td><?php if($fila["foto"]!=""){?>
+                                            <img src="../uploads/fotos/<?php echo $fila["foto"];?>"width="60" height="60" style="object-fit:cover;border-radius: 50%;">
+                                        <?php }else{echo "Sin foto";} ?>
+                                </td>
+                                <td><?php if($fila["cv"]!=""){?>
+                                            <a href="../uploads/cv/<?php echo $fila["cv"];?>" target="_blank" class="btn btn-danger btn-sm">
+                                            <i class="bi bi-file-earmark-pdf"></i> ver CV</a>
+                                        <?php }else{echo "Sin CV";} ?>
+                                </td>
                                 <td>
                                     <a href="editar.php?id=<?php echo $fila["id"]; ?>" class="btn btn-warning btn-sm" title="Editar">
                                         <i class="bi bi-pencil-square"></i>
