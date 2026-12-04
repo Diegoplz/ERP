@@ -3,9 +3,9 @@ include("../includes/db.php");
 
 $id= $_GET["id"];
 
-$sql = "DELETE FROM usuarios WHERE id=$id";
+$sql = "DELETE FROM alumnos WHERE id=$id";
 
-$conexion->query($sql);
+mysqli_query($conexion,$sql);
 header("Location:listado.php?mensaje=eliminado");
 exit;
 ?>

@@ -2,22 +2,19 @@
 include("../includes/db.php");
 
 $id= $_POST["id"];
-$usuario= $_POST["usuario"];
-$password= $_POST["password"];
-$role= $_POST["role"];
-$email= $_POST["email"];
+$nombre= $_POST["nombre"];
+$apellidos= $_POST["apellidos"];
+$fecha= date("Y-m-d H:i:s");
 
 
-$sql= "UPDATE usuarios SET 
+$sql= "UPDATE alumnos SET 
 
-usuario = '$usuario',
-password = '$password',
-role = '$role',
-email = '$email',
-updated_at = NOW() 
+nombre = '$nombre',
+apellidos = '$apellidos',
+updated_at = '$fecha' 
 WHERE id = $id";
 
-$conexion->query($sql);
+mysqli_query($conexion,$sql);
 header("Location:listado.php?mensaje=actualizado");
 exit;
 ?>

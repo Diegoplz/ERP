@@ -1,17 +1,21 @@
 <?php 
 include("../includes/db.php");
 
-$usuario =$_POST["usuario"];
-$password =$_POST["password"];
-$role =$_POST["role"];
-$email =$_POST["email"];
+$nombre =$_POST["nombre"];
+$apellidos =$_POST["apellidos"];
+$foto="";
+$cv="";
+$ide_usuario=1;
+$fecha=date("Y-m-d H:i:s");
+
+
 
 
 $sql= 
-"INSERT INTO `usuarios`(`usuario`, `password`, `role`, `email`, `created_at`, `updated_at`) 
-VALUES ('$usuario','$password','$role', '$email', NOW(), NOW())";
+"INSERT INTO `alumnos`(`nombre`, `apellidos`, `foto`, `cv`, `id_usuarios`, `created_at`, `updated_at`) 
+VALUES ('$nombre','$apellidos','$foto','$cv','$ide_usuario','$fecha','$fecha')";
 
-$conexion-> query($sql);
+mysqli_query($conexion,$sql);
 
 header("Location:listado.php?mensaje=insertado");
 exit;

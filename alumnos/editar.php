@@ -6,10 +6,10 @@ include("../includes/db.php");
 
 $id=$_GET["id"];
 
-$sql="SELECT * FROM usuarios WHERE id=$id";
+$sql="SELECT * FROM alumnos WHERE id=$id";
 
-$resultado=$conexion->query($sql);
-$fila= $resultado->fetch_assoc();// fila contendra todos los datos del usuario
+$resultado=mysqli_query($conexion,$sql);
+$fila= mysqli_fetch_assoc($resultado);// fila contendra todos los datos del usuario
 ?>
 
 <!doctype html>
@@ -29,34 +29,13 @@ $fila= $resultado->fetch_assoc();// fila contendra todos los datos del usuario
     
 
     <div class="mb-3">
-        <label>Usuario</label>
-        <input type="text" name="usuario" class="form-control" value="<?php echo $fila["usuario"]; ?>">
+        <label>Nombre</label>
+        <input type="text" name="nombre" class="form-control" value="<?php echo $fila["nombre"]; ?>">
     </div>
 
     <div class="mb-3">
-        <label>Contraseña</label>
-        <input type="password" name="password" class="form-control" value="<?php echo $fila["password"]; ?>">
-    </div>
-
-    <div class="mb-3">
-        <label>Email</label>
-        <input type="email" name="email" class="form-control" value="<?php echo $fila["email"]; ?>">
-    </div>
-
-    <div class="mb-3">
-        <label>Rol</label>
-
-        <select name="role" class="form-select">
-
-            <option value="Administrador" 
-            <?php if($fila["role"]=="Administrador") echo "selected"; ?>>Administrador</option>
-            <option value="Empresa" 
-            <?php if($fila["role"]=="Empresa") echo "selected"; ?>>Empresa</option>
-            <option value="Alumno" 
-            <?php if($fila["role"]=="Alumno") echo "selected"; ?>>Alumno</option>
-
-        </select>
-
+        <label>Apellidos</label>
+        <input type="text" name="apellidos" class="form-control" value="<?php echo $fila["apellidos"]; ?>">
     </div>
 
     <button class="btn btn-success">

@@ -85,7 +85,7 @@ $resultado= $conexion->query($sql);
     <script>
 function eliminar(id){
     Swal.fire({ //ESto crea la ventana
-        title:'¿Eliminar usuario?',
+        title:'¿Eliminar alumno?',
         text: "Una vez eliminado, no se podra recuperar!",
         icon: 'warning',
 
@@ -111,24 +111,24 @@ function eliminar(id){
         if(mensaje=="insertado"){
             Swal.fire({
                 icon:"success",
-                title:"Usuario creado",
-                text: "El usuario se ha creado correctamente."
+                title:"Alumno creado",
+                text: "El alumno se ha creado correctamente."
             });
         }
 
         if(mensaje=="actualizado"){
             Swal.fire({
                 icon:"success",
-                title:"Usuario actualizado",
-                text: "El usuario se ha actualizado correctamente."
+                title:"Alumno actualizado",
+                text: "El alumno se ha actualizado correctamente."
             });
         }
 
         if(mensaje=="eliminado"){
             Swal.fire({
                 icon:"success",
-                title:"Usuario eliminado",
-                text: "El usuario se ha eliminado correctamente."
+                title:"Alumno eliminado",
+                text: "El alumno se ha eliminado correctamente."
             });
         }
 
