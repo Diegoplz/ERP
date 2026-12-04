@@ -85,8 +85,8 @@ $resultado= $conexion->query($sql);
     <script>
 function eliminar(id){
     Swal.fire({ //ESto crea la ventana
-        title:'¿Eliminar usuario?',
-        text: "Una vez eliminado, no se podra recuperar!",
+        title:'¿Eliminar empresa?',
+        text: "Una vez eliminada, no se podra recuperar!",
         icon: 'warning',
 
         showCancelButton: true,

@@ -55,6 +55,12 @@
                 <p>Alumnos</p>
                 </a>
             </li>
+            <li class="nav-item">
+                <a href="<?php echo $ruta; ?>ofertas/listado.php" class="nav-link">
+                <i class="nav-icon bi bi-briefcase-fill"></i>
+                <p>Ofertas</p>
+                </a>
+            </li>
             </ul>
         </li>
         <li class="nav-item">
