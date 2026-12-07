@@ -2,24 +2,24 @@
 include("../includes/db.php");
 
 $id= $_POST["id"];
-$nombre_comercial = $_POST["nombre_comercial"];
-$razon_social = $_POST["razon_social"];
-$cif = $_POST["cif"];
-$direccion = $_POST["direccion"];
-$codigopostal = $_POST["codigopostal"];
-$email = $_POST["email"];
+$id_empresas = $_POST["id_empresas"];
+$oferta = $_POST["oferta"];
+$descripcion = $_POST["descripcion"];
+$fechaInicio = $_POST["fechaIni"];
+$fechaFin = $_POST["fechasFin"];
+$estado = $_POST["estado"];
 $fecha = date("Y-m-d H:i:s");
 
 
-$sql= "UPDATE empresas SET 
+$sql= "UPDATE ofertas SET 
 
-nombre_comercial = '$nombre_comercial',
-razon_social = '$razon_social',
-cif = '$cif',
-direccion = '$direccion',
-codigopostal = '$codigopostal', 
-email = '$email', 
-updated_at = '$fecha'
+id_empresas = '$id_empresas',
+oferta='oferta',
+descripcion='$descripcion',
+fechaIni='$fechaInicio',
+fechasFin='$fechaFin',
+estado='$estado',
+updated_at='$fecha'
 
 WHERE id = '$id'";
 
