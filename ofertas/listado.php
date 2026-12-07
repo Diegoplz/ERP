@@ -49,6 +49,7 @@ $resultado= $conexion->query($sql);
                                 <th>ID</th>
                                 <th>Empresa</th>
                                 <th>Oferta</th>
+                                <th>Descripción</th>
                                 <th>Fecha Inicio</th>
                                 <th>Fecha Fin</th>
                                 <th>Estado</th>
@@ -61,6 +62,7 @@ $resultado= $conexion->query($sql);
                                 <td><?php echo $fila["id"]; ?></td>
                                 <td><?php echo $fila["nombre_comercial"]; ?></td>
                                 <td><?php echo $fila["oferta"]; ?></td>
+                                <td><?php echo $fila["descripcion"]; ?></td>
                                 <td><?php echo $fila["fechaIni"]; ?></td>
                                 <td><?php echo $fila["fechasFin"]; ?></td>
                                 <td><?php if($fila["estado"]==1){

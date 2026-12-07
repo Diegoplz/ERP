@@ -14,7 +14,7 @@ $fecha = date("Y-m-d H:i:s");
 $sql= "UPDATE ofertas SET 
 
 id_empresas = '$id_empresas',
-oferta='oferta',
+oferta='$oferta',
 descripcion='$descripcion',
 fechaIni='$fechaInicio',
 fechasFin='$fechaFin',
