@@ -4,7 +4,7 @@ include("../includes/db.php");
 $id= $_POST["id"];
 $usuario= $_POST["usuario"];
 $password= $_POST["password"];
-$role= $_POST["role"];
+$id_role= $_POST["id_role"];
 $email= $_POST["email"];
 
 
@@ -12,7 +12,7 @@ $sql= "UPDATE usuarios SET
 
 usuario = '$usuario',
 password = '$password',
-role = '$role',
+id_role = '$id_role',
 email = '$email',
 updated_at = NOW() 
 WHERE id = $id";

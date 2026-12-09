@@ -3,7 +3,7 @@ $ruta = "../";
 include("../includes/sesion.php");
 include("../includes/db.php");
 
-$sql= "SELECT * FROM usuarios ORDER BY id ASC";
+$sql= "SELECT usuarios.*, roles.role FROM usuarios INNER JOIN roles on usuarios.id_role= roles.id ORDER BY usuarios.id ASC";
 $resultado= $conexion->query($sql);
 ?>
 

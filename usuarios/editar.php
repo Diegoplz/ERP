@@ -10,6 +10,8 @@ $sql="SELECT * FROM usuarios WHERE id=$id";
 
 $resultado=$conexion->query($sql);
 $fila= $resultado->fetch_assoc();// fila contendra todos los datos del usuario
+$sqlRoles = "SELECT * FROM roles ORDER BY id ASC";
+$resultadoRoles = mysqli_query($conexion, $sqlRoles);
 ?>
 
 <!doctype html>
@@ -45,18 +47,15 @@ $fila= $resultado->fetch_assoc();// fila contendra todos los datos del usuario
 
     <div class="mb-3">
         <label>Rol</label>
-
-        <select name="role" class="form-select">
-
-            <option value="Administrador" 
-            <?php if($fila["role"]=="Administrador") echo "selected"; ?>>Administrador</option>
-            <option value="Empresa" 
-            <?php if($fila["role"]=="Empresa") echo "selected"; ?>>Empresa</option>
-            <option value="Alumno" 
-            <?php if($fila["role"]=="Alumno") echo "selected"; ?>>Alumno</option>
-
-        </select>
-
+            <select name="id_role" class="form-control" required>
+                <?php while($rol = mysqli_fetch_assoc($resultadoRoles)){ ?>
+                    <option
+                        value="<?php echo $rol["id"]; ?>"
+                        <?php if($rol["id"] == $fila["id_role"]) echo "selected"; ?>>
+                        <?php echo $rol["role"]; ?>
+                    </option>
+                <?php } ?>
+            </select>
     </div>
 
     <button class="btn btn-success">
