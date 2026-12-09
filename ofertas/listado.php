@@ -24,10 +24,12 @@ $resultado= $conexion->query($sql);
                     <h3 class="mb-0">Ofertas</h3>
                 </div>
                 <div class="col-sm-6 text-end">
+                    <?php if($_SESSION["id_role"] != 3){ ?>
                     <a href="nuevo.php" class="btn btn-primary">
                         <i class="bi bi-plus-circle"></i>
                         Nueva oferta
                     </a>
+                    <?php } ?>
                 </div>
             </div>
         </div>
@@ -57,31 +59,34 @@ $resultado= $conexion->query($sql);
                             </tr>
                         </thead>
                         <tbody>
-                            <?php while($fila=$resultado->fetch_assoc()){ ?>
-                            <tr>
-                                <td><?php echo $fila["id"]; ?></td>
-                                <td><?php echo $fila["nombre_comercial"]; ?></td>
-                                <td><?php echo $fila["oferta"]; ?></td>
-                                <td><?php echo $fila["descripcion"]; ?></td>
-                                <td><?php echo $fila["fechaIni"]; ?></td>
-                                <td><?php echo $fila["fechasFin"]; ?></td>
-                                <td><?php if($fila["estado"]==1){
-                                                echo '<span class="badge bg-success">Activa</span>';
-                                            }else{
-                                                echo '<span class="badge bg-danger">Cerrada</span>';
-                                            }
-                                            ?></td>
-                                <td>
-                                    <a href="editar.php?id=<?php echo $fila["id"]; ?>" class="btn btn-warning btn-sm" title="Editar">
-                                        <i class="bi bi-pencil-square"></i>
-                                    </a>
-                                    <a href="#" class="btn btn-danger btn-sm" onclick="eliminar(<?php echo $fila['id']; ?>)">
-                                        <i class="bi bi-trash"></i>
-                                    </a>
-                                </td>
-                            </tr>
-                            <?php } ?>
-                        </tbody>
+                    <?php while($fila = $resultado->fetch_assoc()){ ?>
+                    <tr>
+                        <td><?php echo $fila["id"]; ?></td>
+                        <td><?php echo $fila["nombre_comercial"]; ?></td>
+                        <td><?php echo $fila["oferta"]; ?></td>
+                        <td><?php echo $fila["descripcion"]; ?></td>
+                        <td><?php echo $fila["fechaIni"]; ?></td>
+                        <td><?php echo $fila["fechasFin"]; ?></td>
+                        <td>
+                            <?php
+                            if($fila["estado"] == 1){
+                                echo '<span class="badge bg-success">Activa</span>';
+                            }else{
+                                echo '<span class="badge bg-danger">Cerrada</span>';
+                            }
+                            ?>
+                        </td>
+                        <td>
+                                <a href="editar.php?id=<?php echo $fila["id"]; ?>" class="btn btn-warning btn-sm">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a href="#" class="btn btn-danger btn-sm" onclick="eliminar(<?php echo $fila["id"]; ?>)">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                        </td>
+                    </tr>
+                    <?php } ?>
+                </tbody>
                     </table>
                 </div>
             </div>

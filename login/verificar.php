@@ -16,7 +16,7 @@ if($resultado-> num_rows > 0){
     if($fila["password"]==$password){
         $_SESSION["id"]= $fila["id"];
         $_SESSION["usuario"]= $fila["usuario"];
-        $_SESSION["role"]= $fila["role"];
+        $_SESSION["id_role"]= $fila["id_role"];
         
         header("Location:../index.php");
         exit;

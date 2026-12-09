@@ -10,25 +10,25 @@
         </li>
 
         <li class="nav-item d-none d-md-block">
-        <a href="./index.html" class="nav-link">
+        <a href="../index.php" class="nav-link">
             <i class="bi bi-grid-1x2 me-1" aria-hidden="true"></i>
-            Live preview
+            Indice
         </a>
         </li>
         <li class="nav-item d-none d-md-block">
-        <a href="./docs/introduction.html" class="nav-link">
+        <a href="#" class="nav-link">
             <i class="bi bi-book me-1" aria-hidden="true"></i>
-            Documentation
+            
         </a>
         </li>
     </ul>
     <!--end::Start Navbar Links-->
 
     <!--begin::Navbar Search-->
-    <form class="navbar-search d-none d-xl-block ms-3" role="search" action="./pages/search-results.html">
-        <label for="navbar-search-input" class="visually-hidden">Search</label>
+    <form class="navbar-search d-none d-xl-block ms-3" role="search" action="#">
+        <label for="navbar-search-input" class="visually-hidden">Buscar</label>
         <div class="navbar-search-field">
-        <input type="search" id="navbar-search-input" name="q" class="form-control" placeholder="Search…"
+        <input type="search" id="navbar-search-input" name="q" class="form-control" placeholder="Buscar"
             autocomplete="off" />
         <button class="navbar-search-submit" type="submit" aria-label="Submit search">
             <i class="bi bi-search" aria-hidden="true"></i>
@@ -117,7 +117,7 @@
             <!--end::Message-->
             </a>
             <div class="dropdown-divider"></div>
-            <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
+            <a href="#" class="dropdown-item dropdown-footer">Ver mensajes</a>
         </div>
         </li>
         <!--end::Messages Dropdown Menu-->
@@ -146,7 +146,7 @@
             <span class="float-end text-secondary fs-7">2 days</span>
             </a>
             <div class="dropdown-divider"></div>
-            <a href="#" class="dropdown-item dropdown-footer"> See All Notifications </a>
+            <a href="#" class="dropdown-item dropdown-footer"> Ver notificaciones </a>
         </div>
         </li>
         <!--end::Notifications Dropdown Menu-->
@@ -224,17 +224,27 @@
         <!--begin::User Menu Dropdown-->
         <li class="nav-item dropdown user-menu">
         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-        <img src="<?php echo $ruta; ?>assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow"
+        <img src="<?php echo $ruta; ?>assets/img/avatar.png" class="user-image rounded-circle shadow"
             alt="Alexander Pierce" />
-            <span class="d-none d-xl-inline">Alexander Pierce</span>
+            <span class="d-none d-xl-inline"><?php echo $_SESSION["usuario"]; ?></span>
         </a>
         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
             <!--begin::User Image-->
             <li class="user-header text-bg-primary">
-            <img src="<?php echo $ruta; ?>assets/img/user2-160x160.jpg" class="rounded-circle shadow" alt="Alexander Pierce" />
+            <img src="<?php echo $ruta; ?>assets/img/avatar.png" class="rounded-circle shadow" alt="Alexander Pierce" />
             <p>
-                Alexander Pierce - Web Developer
-                <small>Member since Nov. 2023</small>
+                <?php echo $_SESSION["usuario"]; ?><br>
+                <small>
+                    <?php
+                    if($_SESSION["id_role"] == 1){
+                        echo "Administrador";
+                    }elseif($_SESSION["id_role"] == 2){
+                        echo "Empresa";
+                    }else{
+                        echo "Alumno";
+                    }
+                    ?>
+                </small>
             </p>
             </li>
             <!--end::User Image-->
@@ -243,13 +253,13 @@
             <!--begin::Row-->
             <div class="row">
                 <div class="col-4 text-center">
-                <a href="#">Followers</a>
+                <a href="#"></a>
                 </div>
                 <div class="col-4 text-center">
-                <a href="#">Sales</a>
+                <a href="#"></a>
                 </div>
                 <div class="col-4 text-center">
-                <a href="#">Friends</a>
+                <a href="#"></a>
                 </div>
             </div>
             <!--end::Row-->
@@ -257,8 +267,8 @@
             <!--end::Menu Body-->
             <!--begin::Menu Footer-->
             <li class="user-footer">
-            <a href="#" class="btn btn-outline-secondary">Profile</a>
-            <a href="<?php echo $ruta; ?>login/logout.php" class="btn btn-outline-danger float-end">Sign out</a>
+            <a href="#" class="btn btn-outline-secondary">Perfil</a>
+            <a href="<?php echo $ruta; ?>login/logout.php" class="btn btn-outline-danger float-end">Salir</a>
             </li>
             <!--end::Menu Footer-->
         </ul>

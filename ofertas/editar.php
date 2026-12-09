@@ -2,6 +2,9 @@
 $ruta="../";
 
 include("../includes/sesion.php");
+include("../includes/permisos.php");
+
+administradorOEmpresa();
 include("../includes/db.php");
 
 

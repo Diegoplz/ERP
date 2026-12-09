@@ -1,5 +1,8 @@
 <?php 
 include("../includes/db.php");
+include("../includes/permisos.php");
+
+administradorOEmpresa();
 
 $id_empresas =$_POST["id_empresas"];
 $oferta =$_POST["oferta"];
