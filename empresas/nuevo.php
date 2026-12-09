@@ -1,6 +1,7 @@
 <?php
 $ruta="../";
 include("../includes/sesion.php");
+include("../includes/db.php")
 ?>
 
 <!doctype html>
@@ -13,7 +14,11 @@ include("../includes/sesion.php");
     <?php include("../includes/header.php"); ?> 
     <?php include("../includes/sidebar.php"); ?>
 
-    <main class="app-main">      
+    <main class="app-main">
+        <?php 
+        $sqlUsuarios= "SELECT * FROM usuarios WHERE id_role = 2 ORDER BY usuario ASC";
+        $resultadoUsuarios = mysqli_query($conexion, $sqlUsuarios)
+        ?>      
         <form action="insertar.php" method="POST">
 
     <div class="mb-3">
@@ -46,6 +51,17 @@ include("../includes/sesion.php");
         <input type="email" name="email" class="form-control">
     </div>
     
+    <div class="mb-3">
+        <label>Usuarios</label>
+        <select name= "id_usuarios" class="form-control" required>
+            <option value="">Selecciona un usuario</option>
+            <?php while($usuario= mysqli_fetch_assoc($resultadoUsuarios)){?>
+            <option value="<?php echo $usuario["id"]; ?>">
+                <?php echo $usuario["usuario"]; ?>
+            </option>
+            <?php } ?>
+        </select>
+    </div>
 
     <button class="btn btn-success">
         Guardar

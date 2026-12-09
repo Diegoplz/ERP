@@ -9,7 +9,7 @@ $codigopostal =$_POST["codigopostal"];
 $email =$_POST["email"];
 $id_provincias = 1;
 $id_localidades = 1;
-$id_usuarios = 1;
+$id_usuarios = $_POST["id_usuarios"];
 $fecha = date("Y-m-d H:i:s");
 
 

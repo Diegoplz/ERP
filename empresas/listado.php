@@ -3,8 +3,19 @@ $ruta = "../";
 include("../includes/sesion.php");
 include("../includes/db.php");
 
-$sql= "SELECT * FROM empresas ORDER BY id ASC";
-$resultado= $conexion->query($sql);
+if($_SESSION["id_role"] == 1){
+    // Administrador
+    $sql = "SELECT * FROM empresas ORDER BY id ASC";
+}else{
+    // Empresa
+    $idUsuario = $_SESSION["id"];
+    $sql = "SELECT *
+            FROM empresas
+            WHERE id_usuarios = '$idUsuario'
+            ORDER BY id ASC";
+}
+
+$resultado = mysqli_query($conexion, $sql);
 ?>
 
 <!doctype html>
@@ -38,7 +49,7 @@ $resultado= $conexion->query($sql);
             <div class="card">
                 <div class="card-header">
                     <h3 class="card-title">
-                        Listado de usuarios
+                        Listado de empresas
                     </h3>
                 </div>
                 <div class="card-body">

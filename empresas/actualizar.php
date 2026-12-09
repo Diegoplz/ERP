@@ -8,6 +8,7 @@ $cif = $_POST["cif"];
 $direccion = $_POST["direccion"];
 $codigopostal = $_POST["codigopostal"];
 $email = $_POST["email"];
+$id_usuarios= $_POST["id_usuarios"];
 $fecha = date("Y-m-d H:i:s");
 
 
@@ -18,7 +19,8 @@ razon_social = '$razon_social',
 cif = '$cif',
 direccion = '$direccion',
 codigopostal = '$codigopostal', 
-email = '$email', 
+email = '$email',
+id_usuarios= '$id_usuarios',
 updated_at = '$fecha'
 
 WHERE id = '$id'";
