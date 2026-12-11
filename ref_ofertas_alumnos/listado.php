@@ -126,12 +126,14 @@ $resultado = $conexion->query($sql);
                                 <td><?php echo $fila["oferta"]; ?></td>
                                 <td>
                                     <!---Administrador-->
+                                    <?php if($_SESSION["id_role"] == 1){ ?>
                                     <a href="editar.php?id=<?php echo $fila["id"]; ?>" class="btn btn-warning btn-sm" title="Editar">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
                                     <a href="#" class="btn btn-danger btn-sm" onclick="eliminar(<?php echo $fila['id']; ?>)">
                                         <i class="bi bi-trash"></i>
                                     </a>
+                                    <?php } ?>
                                     <!--Empresa-->
                                     <?php if($_SESSION["id_role"] == 2){ ?>
                                     <?php if(!empty($fila["cv"])){ ?>
