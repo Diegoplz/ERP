@@ -3,20 +3,6 @@ $ruta="";
 include("includes/sesion.php");
 include("includes/db.php");
 
-$sql="SELECT COUNT(*) as total FROM usuarios";
-$usuarios= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
-
-$sql="SELECT COUNT(*) as total FROM empresas";
-$empresas= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
-
-$sql= "SELECT COUNT(*) as total FROM alumnos";
-$alumnos= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
-
-$sql= "SELECT COUNT(*) as total FROM ofertas";
-$ofertas= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
-
-$sql= "SELECT COUNT(*) as total FROM ref_ofertas_alumnos";
-$inscripciones=mysqli_fetch_assoc(mysqli_query($conexion, $sql));
 
 if($_SESSION["id_role"] == 1){
 
@@ -50,7 +36,7 @@ if($_SESSION["id_role"] == 1){
     $sql = "SELECT COUNT(*) as total
             FROM empresas
             WHERE id_usuarios='$idUsuario'";
-    $empresa = mysqli_fetch_assoc(mysqli_query($conexion,$sql));
+    $empresas = mysqli_fetch_assoc(mysqli_query($conexion,$sql));
 
     $sql = "SELECT COUNT(*) as total
             FROM ofertas
@@ -75,6 +61,9 @@ if($_SESSION["id_role"] == 1){
     // ======================
 
     $idUsuario = $_SESSION["id"];
+
+    $sql="SELECT COUNT(*) as total FROM alumnos";
+    $alumnos= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
 
     $sql="SELECT COUNT(*) as total FROM ofertas";
     $ofertas= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
