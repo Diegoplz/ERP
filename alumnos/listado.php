@@ -3,8 +3,15 @@ $ruta = "../";
 include("../includes/sesion.php");
 include("../includes/db.php");
 
-$sql= "SELECT * FROM alumnos ORDER BY id ASC";
-$resultado= $conexion->query($sql);
+if($_SESSION["id_role"] == 1){
+    // Administrador
+    $sql = "SELECT * FROM alumnos ORDER BY id ASC";
+}else{
+    // Alumno
+    $idUsuario = $_SESSION["id"];
+    $sql = "SELECT * FROM alumnos WHERE id_usuarios = '$idUsuario' ORDER BY id ASC";
+}
+$resultado = mysqli_query($conexion, $sql);
 ?>
 
 <!doctype html>
@@ -24,10 +31,12 @@ $resultado= $conexion->query($sql);
                     <h3 class="mb-0">Alumnos</h3>
                 </div>
                 <div class="col-sm-6 text-end">
+                    <?php if($_SESSION["id_role"] == 1){ ?>
                     <a href="nuevo.php" class="btn btn-primary">
                         <i class="bi bi-plus-circle"></i>
                         Nuevo alumno
                     </a>
+                    <?php } ?>
                 </div>
             </div>
         </div>
@@ -73,9 +82,11 @@ $resultado= $conexion->query($sql);
                                     <a href="editar.php?id=<?php echo $fila["id"]; ?>" class="btn btn-warning btn-sm" title="Editar">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
+                                    <?php if($_SESSION["id_role"] == 1){ ?>
                                     <a href="#" class="btn btn-danger btn-sm" onclick="eliminar(<?php echo $fila['id']; ?>)">
                                         <i class="bi bi-trash"></i>
                                     </a>
+                                    <?php } ?>
                                 </td>
                             </tr>
                             <?php } ?>

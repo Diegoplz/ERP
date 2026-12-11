@@ -1,5 +1,8 @@
 <?php 
 include("../includes/db.php");
+include("../includes/permisos.php");
+
+soloAdministrador();
 
 $nombre_comercial =$_POST["nombre_comercial"];
 $razon_social =$_POST["razon_social"];

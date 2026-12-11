@@ -1,5 +1,8 @@
 <?php 
 include("../includes/db.php");
+include("../includes/permisos.php");
+
+soloAdministrador();
 
 $nombre =$_POST["nombre"];
 $apellidos =$_POST["apellidos"];
@@ -15,12 +18,12 @@ if($_FILES["cv"]["name"] != ""){
     $cv= time() . "_" . $_FILES["cv"]["name"];
     move_uploaded_file($_FILES["cv"]["tmp_name"], "../uploads/cv/" . $cv);
 }
-$ide_usuario=1;
+$id_usuarios=$_POST["id_usuarios"];
 $fecha=date("Y-m-d H:i:s");
 
 $sql= 
 "INSERT INTO `alumnos`(`nombre`, `apellidos`, `foto`, `cv`, `id_usuarios`, `created_at`, `updated_at`) 
-VALUES ('$nombre','$apellidos','$foto','$cv','$ide_usuario','$fecha','$fecha')";
+VALUES ('$nombre','$apellidos','$foto','$cv','$id_usuarios','$fecha','$fecha')";
 
 mysqli_query($conexion,$sql);
 

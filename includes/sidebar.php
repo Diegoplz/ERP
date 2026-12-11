@@ -56,7 +56,7 @@
                 </li>
                 <?php } ?>
 
-                <?php if($_SESSION["id_role"] == 1){ ?>
+                <?php if(in_array($_SESSION["id_role"], [1,3])){ ?>
                 <li class="nav-item">
                     <a href="<?php echo $ruta; ?>alumnos/listado.php" class="nav-link">
                     <i class="nav-icon bi bi-mortarboard-fill"></i>

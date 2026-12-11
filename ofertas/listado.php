@@ -3,8 +3,28 @@ $ruta = "../";
 include("../includes/sesion.php");
 include("../includes/db.php");
 
-$sql= "SELECT ofertas.*, empresas.nombre_comercial FROM ofertas INNER JOIN empresas ON ofertas.id_empresas= empresas.id ORDER BY ofertas.id DESC";
-$resultado= $conexion->query($sql);
+if($_SESSION["id_role"] == 1){
+    // Administrador
+    $sql = "SELECT ofertas.*, empresas.nombre_comercial
+            FROM ofertas INNER JOIN empresas ON ofertas.id_empresas = empresas.id
+            ORDER BY ofertas.id ASC";
+}elseif($_SESSION["id_role"] == 2){
+    // Empresa
+    $idUsuario = $_SESSION["id"];
+    $sql = "SELECT ofertas.*, empresas.nombre_comercial
+            FROM ofertas INNER JOIN empresas ON ofertas.id_empresas = empresas.id
+            WHERE empresas.id_usuarios = '$idUsuario'
+            ORDER BY ofertas.id ASC";
+}else{
+    // Alumno
+    $sql = "SELECT ofertas.*, empresas.nombre_comercial
+            FROM ofertas
+            INNER JOIN empresas ON ofertas.id_empresas = empresas.id
+            WHERE ofertas.estado = 1
+            ORDER BY ofertas.id ASC";
+}
+
+$resultado = mysqli_query($conexion, $sql);
 ?>
 
 <!doctype html>
@@ -77,12 +97,22 @@ $resultado= $conexion->query($sql);
                             ?>
                         </td>
                         <td>
+                            <?php  if(in_array($_SESSION["id_role"], [1,2])){ ?>
                                 <a href="editar.php?id=<?php echo $fila["id"]; ?>" class="btn btn-warning btn-sm">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
+                                <?php } ?>
+                                <?php if($_SESSION["id_role"] == 1){ ?>
                                 <a href="#" class="btn btn-danger btn-sm" onclick="eliminar(<?php echo $fila["id"]; ?>)">
                                     <i class="bi bi-trash"></i>
                                 </a>
+                                <?php } ?>
+                                <?php if($_SESSION["id_role"] == 3 && $fila["estado"] == 1){ ?>
+                                <a href="../ref_ofertas_alumnos/inscribirse.php?id=<?php echo $fila["id"]; ?>"
+                                class="btn btn-success btn-sm">
+                                    <i class="bi bi-check-circle"></i> Inscribirse
+                                </a>
+                                <?php } ?>
                         </td>
                     </tr>
                     <?php } ?>
@@ -146,6 +176,20 @@ function eliminar(id){
             });
         }
 
+        if(mensaje=="inscrito"){
+        Swal.fire({
+            icon:"success",
+            title:"Inscripción realizada",
+            text:"Te has inscrito correctamente en la oferta."
+        });
+        }
+        if(mensaje=="ya_inscrito"){
+            Swal.fire({
+                icon:"warning",
+                title:"Ya estás inscrito",
+                text:"Ya habías realizado la inscripción en esta oferta."
+            });
+        }
     </script>
 
     <?php } ?>

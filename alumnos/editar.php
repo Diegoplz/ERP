@@ -10,6 +10,12 @@ $sql="SELECT * FROM alumnos WHERE id=$id";
 
 $resultado=mysqli_query($conexion,$sql);
 $fila= mysqli_fetch_assoc($resultado);// fila contendra todos los datos del usuario
+if($_SESSION["id_role"] == 3){
+    if($fila["id_usuarios"] != $_SESSION["id"]){
+        header("Location: listado.php");
+        exit;
+    }
+}
 ?>
 
 <!doctype html>

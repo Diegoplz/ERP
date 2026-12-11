@@ -21,16 +21,19 @@ include("../includes/db.php");
     ?>    
         <form action="insertar.php" method="POST">
             <div class="mb-3">
-                <label>Empresa</label>
-                <select name="id_empresas" class="form-control" required>
-                    <option value="">Selecciona una empresa</option>
-                    <?php while($empresa= mysqli_fetch_assoc($resultadoEmpresas)){?>
-                    <option value="<?php echo $empresa["id"]; ?>">
-                        <?php echo $empresa["nombre_comercial"];?>
-                    </option>
-                    <?php } ?>
-                </select>
-            </div>
+                <?php if($_SESSION["id_role"] == 1){ ?>
+                    <div class="mb-3">
+                        <label>Empresa</label>
+                        <select name="id_empresas" class="form-control" required>
+                            <option value="">Selecciona una empresa</option>
+                            <?php while($empresa = mysqli_fetch_assoc($resultadoEmpresas)){ ?>
+                                <option value="<?php echo $empresa["id"]; ?>">
+                                    <?php echo $empresa["nombre_comercial"]; ?>
+                                </option>
+                            <?php } ?>
+                        </select>
+                    </div>
+                <?php } ?>
 
             <div class="mb-3">
                 <label>Oferta</label>

@@ -17,6 +17,76 @@ $ofertas= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
 
 $sql= "SELECT COUNT(*) as total FROM ref_ofertas_alumnos";
 $inscripciones=mysqli_fetch_assoc(mysqli_query($conexion, $sql));
+
+if($_SESSION["id_role"] == 1){
+
+    // ======================
+    // ADMINISTRADOR
+    // ======================
+
+    $sql="SELECT COUNT(*) as total FROM usuarios";
+    $usuarios= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
+
+    $sql="SELECT COUNT(*) as total FROM empresas";
+    $empresas= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
+
+    $sql="SELECT COUNT(*) as total FROM alumnos";
+    $alumnos= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
+
+    $sql="SELECT COUNT(*) as total FROM ofertas";
+    $ofertas= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
+
+    $sql="SELECT COUNT(*) as total FROM ref_ofertas_alumnos";
+    $inscripciones=mysqli_fetch_assoc(mysqli_query($conexion, $sql));
+
+}elseif($_SESSION["id_role"] == 2){
+
+    // ======================
+    // EMPRESA
+    // ======================
+
+    $idUsuario = $_SESSION["id"];
+
+    $sql = "SELECT COUNT(*) as total
+            FROM empresas
+            WHERE id_usuarios='$idUsuario'";
+    $empresa = mysqli_fetch_assoc(mysqli_query($conexion,$sql));
+
+    $sql = "SELECT COUNT(*) as total
+            FROM ofertas
+            INNER JOIN empresas
+                ON ofertas.id_empresas = empresas.id
+            WHERE empresas.id_usuarios='$idUsuario'";
+    $ofertas = mysqli_fetch_assoc(mysqli_query($conexion,$sql));
+
+    $sql = "SELECT COUNT(*) as total
+            FROM ref_ofertas_alumnos
+            INNER JOIN ofertas
+                ON ref_ofertas_alumnos.id_ofertas = ofertas.id
+            INNER JOIN empresas
+                ON ofertas.id_empresas = empresas.id
+            WHERE empresas.id_usuarios='$idUsuario'";
+    $inscripciones = mysqli_fetch_assoc(mysqli_query($conexion,$sql));
+
+}else{
+
+    // ======================
+    // ALUMNO
+    // ======================
+
+    $idUsuario = $_SESSION["id"];
+
+    $sql="SELECT COUNT(*) as total FROM ofertas";
+    $ofertas= mysqli_fetch_assoc(mysqli_query($conexion, $sql));
+
+    $sql = "SELECT COUNT(*) as total
+            FROM ref_ofertas_alumnos
+            INNER JOIN alumnos
+                ON ref_ofertas_alumnos.id_alumnos = alumnos.id
+            WHERE alumnos.id_usuarios='$idUsuario'";
+    $inscripciones = mysqli_fetch_assoc(mysqli_query($conexion,$sql));
+
+}
 ?>
 
 <!doctype html>
@@ -33,6 +103,7 @@ $inscripciones=mysqli_fetch_assoc(mysqli_query($conexion, $sql));
       <div class="container-fluid">
             <h1 class="mb-4">Dashboard</h1>
             <div class="row">
+              <?php if($_SESSION["id_role"] == 1){ ?>
                 <div class="col-lg-3 col-6">
                   <div class="small-box text-bg-primary">
                     <div class="inner">
@@ -47,7 +118,9 @@ $inscripciones=mysqli_fetch_assoc(mysqli_query($conexion, $sql));
                     </a>
                   </div>
                 </div>
+                <?php } ?>
 
+                <?php if(in_array($_SESSION["id_role"], [1,2])) {?>
                 <div class="col-lg-3 col-6">
                   <div class="small-box text-bg-success">
                     <div class="inner">
@@ -62,7 +135,9 @@ $inscripciones=mysqli_fetch_assoc(mysqli_query($conexion, $sql));
                     </a>
                   </div>
                 </div>
+                <?php } ?>
 
+                <?php if(in_array($_SESSION["id_role"], [1,3])) {?>
                 <div class="col-lg-3 col-6">
                   <div class="small-box text-bg-warning">
                     <div class="inner">
@@ -77,6 +152,7 @@ $inscripciones=mysqli_fetch_assoc(mysqli_query($conexion, $sql));
                     </a>
                   </div>
                 </div>
+                <?php } ?>
 
                 <div class="col-lg-3 col-6">
                   <div class="small-box text-bg-danger">

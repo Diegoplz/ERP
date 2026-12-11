@@ -1,10 +1,19 @@
 <?php 
+include("../includes/sesion.php");
 include("../includes/db.php");
-include("../includes/permisos.php");
 
-administradorOEmpresa();
 
-$id_empresas =$_POST["id_empresas"];
+if($_SESSION["id_role"] == 1){
+    // Administrador
+    $id_empresas = $_POST["id_empresas"];
+}else{
+    // Empresa
+    $idUsuario = $_SESSION["id"];
+    $sqlEmpresa = "SELECT id FROM empresas WHERE id_usuarios = '$idUsuario'";
+    $resultadoEmpresa = mysqli_query($conexion, $sqlEmpresa);
+    $empresa = mysqli_fetch_assoc($resultadoEmpresa);
+    $id_empresas = $empresa["id"];
+}
 $oferta =$_POST["oferta"];
 $descripcion =$_POST["descripcion"];
 $fecha_inicio =$_POST["fechaIni"];

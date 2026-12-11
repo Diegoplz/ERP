@@ -35,10 +35,12 @@ $resultado = mysqli_query($conexion, $sql);
                     <h3 class="mb-0">Empresas</h3>
                 </div>
                 <div class="col-sm-6 text-end">
-                    <a href="nuevo.php" class="btn btn-primary">
-                        <i class="bi bi-plus-circle"></i>
-                        Nueva empresa
-                    </a>
+                    <?php if($_SESSION["id_role"] == 1){ ?>
+                        <a href="nuevo.php" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i>
+                            Nueva empresa
+                        </a>
+                    <?php } ?>
                 </div>
             </div>
         </div>
@@ -77,9 +79,11 @@ $resultado = mysqli_query($conexion, $sql);
                                     <a href="editar.php?id=<?php echo $fila["id"]; ?>" class="btn btn-warning btn-sm" title="Editar">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
+                                    <?php if($_SESSION["id_role"] == 1){ ?>
                                     <a href="#" class="btn btn-danger btn-sm" onclick="eliminar(<?php echo $fila['id']; ?>)">
                                         <i class="bi bi-trash"></i>
                                     </a>
+                                    <?php } ?>
                                 </td>
                             </tr>
                             <?php } ?>

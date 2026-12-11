@@ -3,12 +3,70 @@ $ruta = "../";
 include("../includes/sesion.php");
 include("../includes/db.php");
 
-$sql= "SELECT ref_ofertas_alumnos.id, alumnos.nombre, alumnos.apellidos, empresas.nombre_comercial, ofertas.oferta
-        FROM ref_ofertas_alumnos INNER JOIN alumnos ON ref_ofertas_alumnos.id_alumnos = alumnos.id 
-        INNER JOIN ofertas ON ref_ofertas_alumnos.id_ofertas=ofertas.id 
-        INNER JOIN empresas ON ofertas.id_empresas = empresas.id
-        ORDER BY ref_ofertas_alumnos.id DESC";
-$resultado= $conexion->query($sql);
+if($_SESSION["id_role"] == 1){
+
+    // ADMINISTRADOR
+    $sql = "SELECT ref_ofertas_alumnos.id,
+                alumnos.id AS id_alumnos,
+                alumnos.nombre,
+                alumnos.apellidos,
+                alumnos.cv,
+                empresas.nombre_comercial,
+                ofertas.oferta,
+                ofertas.estado
+            FROM ref_ofertas_alumnos
+            INNER JOIN alumnos
+                ON ref_ofertas_alumnos.id_alumnos = alumnos.id
+            INNER JOIN ofertas
+                ON ref_ofertas_alumnos.id_ofertas = ofertas.id
+            INNER JOIN empresas
+                ON ofertas.id_empresas = empresas.id
+            ORDER BY ref_ofertas_alumnos.id DESC";
+
+}elseif($_SESSION["id_role"] == 2){
+    // EMPRESA
+    $idUsuario = $_SESSION["id"];
+    $sql = "SELECT ref_ofertas_alumnos.id,
+                alumnos.id AS id_alumnos,
+                alumnos.nombre,
+                alumnos.apellidos,
+                alumnos.cv,
+                empresas.nombre_comercial,
+                ofertas.oferta,
+                ofertas.estado
+            FROM ref_ofertas_alumnos
+            INNER JOIN alumnos
+                ON ref_ofertas_alumnos.id_alumnos = alumnos.id
+            INNER JOIN ofertas
+                ON ref_ofertas_alumnos.id_ofertas = ofertas.id
+            INNER JOIN empresas
+                ON ofertas.id_empresas = empresas.id
+            WHERE empresas.id_usuarios = '$idUsuario'
+            ORDER BY ref_ofertas_alumnos.id DESC";
+
+}else{
+    // ALUMNO
+    $idUsuario = $_SESSION["id"];
+    $sql = "SELECT ref_ofertas_alumnos.id,
+                alumnos.id AS id_alumnos,
+                alumnos.nombre,
+                alumnos.apellidos,
+                alumnos.cv,
+                empresas.nombre_comercial,
+                ofertas.oferta,
+                ofertas.estado
+            FROM ref_ofertas_alumnos
+            INNER JOIN alumnos
+                ON ref_ofertas_alumnos.id_alumnos = alumnos.id
+            INNER JOIN ofertas
+                ON ref_ofertas_alumnos.id_ofertas = ofertas.id
+            INNER JOIN empresas
+                ON ofertas.id_empresas = empresas.id
+            WHERE alumnos.id_usuarios = '$idUsuario'
+            ORDER BY ref_ofertas_alumnos.id DESC";
+}
+
+$resultado = $conexion->query($sql);
 ?>
 
 <!doctype html>
@@ -28,10 +86,12 @@ $resultado= $conexion->query($sql);
                     <h3 class="mb-0">Inscripciones</h3>
                 </div>
                 <div class="col-sm-6 text-end">
+                    <?php if($_SESSION["id_role"] == 1){ ?>
                     <a href="nuevo.php" class="btn btn-primary">
                         <i class="bi bi-plus-circle"></i>
                         Nueva inscripción
                     </a>
+                    <?php } ?>
                 </div>
             </div>
         </div>
@@ -65,12 +125,36 @@ $resultado= $conexion->query($sql);
                                 <td><?php echo $fila["nombre_comercial"]; ?></td>
                                 <td><?php echo $fila["oferta"]; ?></td>
                                 <td>
+                                    <!---Administrador-->
                                     <a href="editar.php?id=<?php echo $fila["id"]; ?>" class="btn btn-warning btn-sm" title="Editar">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
                                     <a href="#" class="btn btn-danger btn-sm" onclick="eliminar(<?php echo $fila['id']; ?>)">
                                         <i class="bi bi-trash"></i>
                                     </a>
+                                    <!--Empresa-->
+                                    <?php if($_SESSION["id_role"] == 2){ ?>
+                                    <?php if(!empty($fila["cv"])){ ?>
+                                        <a href="../uploads/cv/<?php echo $fila["cv"]; ?>"
+                                        target="_blank"
+                                        class="btn btn-info btn-sm"
+                                        title="Ver CV">
+                                            <i class="bi bi-file-earmark-pdf"></i> Ver CV
+                                        </a>
+                                    <?php }else{ ?>
+                                        <span class="badge bg-secondary">Sin CV</span>
+                                    <?php } ?>
+                                <?php } ?>
+                                <!---Alumno-->
+                                <?php if($_SESSION["id_role"] == 3){ ?>
+                                        <?php
+                                            if($fila["estado"] == 1){
+                                                echo '<span class="badge bg-success">Activa</span>';
+                                            }else{
+                                                echo '<span class="badge bg-danger">Cerrada</span>';
+                                            }
+                                        ?>
+                                    <?php } ?>
                                 </td>
                             </tr>
                             <?php } ?>
