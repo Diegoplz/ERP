@@ -1,8 +1,6 @@
 <?php 
 include("../includes/db.php");
-include("../includes/permisos.php");
 
-soloAdministrador();
 
 $nombre =$_POST["nombre"];
 $apellidos =$_POST["apellidos"];

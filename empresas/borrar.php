@@ -1,8 +1,5 @@
 <?php 
 include("../includes/db.php");
-include("../includes/permisos.php");
-
-soloAdministrador();
 
 $id= $_GET["id"];
 

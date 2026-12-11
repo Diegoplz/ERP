@@ -2,9 +2,7 @@
 $ruta="../";
 include("../includes/sesion.php");
 include("../includes/db.php");
-include("../includes/permisos.php");
 
-soloAdministrador();
 ?>
 
 <!doctype html>
